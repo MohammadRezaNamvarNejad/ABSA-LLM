@@ -1,0 +1,32 @@
+{
+  "train": {
+    "sentences": 2000,
+    "opinions_total": 2507,
+    "removed_null_target": 627,
+    "sentences_without_opinions": 292,
+    "merged_duplicate_category_opinions": 106,
+    "removed_target_level_conflict_spans": 29,
+    "removed_target_level_conflict_opinions": 60,
+    "instances_kept": 1714,
+    "label_distribution": {
+      "negative": 433,
+      "positive": 1220,
+      "neutral": 61
+    }
+  },
+  "test": {
+    "sentences": 676,
+    "opinions_total": 859,
+    "removed_null_target": 209,
+    "merged_duplicate_category_opinions": 25,
+    "removed_target_level_conflict_spans": 11,
+    "removed_target_level_conflict_opinions": 24,
+    "instances_kept": 601,
+    "label_distribution": {
+      "positive": 460,
+      "neutral": 28,
+      "negative": 113
+    }
+  },
+  "train_test_identical_sentences": 1
+}

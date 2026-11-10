@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+paper/node_modules/
+paper/*.pdf
+paper/page*.png
+bench/gemini_log.txt
+bench/gemini_zero_shot.jsonl
+.env
+*.key

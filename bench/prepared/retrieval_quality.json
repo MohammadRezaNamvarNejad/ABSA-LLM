@@ -1,0 +1,92 @@
+{
+  "norms": {
+    "min": 0.9999998211860657,
+    "max": 1.0000001192092896
+  },
+  "l2_equals_cos_top3_fraction": 0.9950083194675541,
+  "cos": {
+    "k1": {
+      "label_agreement": 0.757071547420965,
+      "category_agreement": 0.7520798668885191,
+      "majority_label_accuracy": 0.757071547420965
+    },
+    "k2": {
+      "label_agreement": 0.7495840266222962,
+      "category_agreement": 0.721297836938436,
+      "majority_label_accuracy": 0.757071547420965
+    },
+    "k3": {
+      "label_agreement": 0.7382140876317258,
+      "category_agreement": 0.7004991680532452,
+      "majority_label_accuracy": 0.7670549084858569
+    },
+    "k5": {
+      "label_agreement": 0.7354409317803676,
+      "category_agreement": 0.6888519134775386,
+      "majority_label_accuracy": 0.778702163061564
+    },
+    "k8": {
+      "label_agreement": 0.7327371048252912,
+      "category_agreement": 0.675332778702163,
+      "majority_label_accuracy": 0.78369384359401
+    }
+  },
+  "text_only": {
+    "k1": {
+      "label_agreement": 0.800332778702163,
+      "category_agreement": 0.6505823627287853,
+      "majority_label_accuracy": 0.800332778702163
+    },
+    "k2": {
+      "label_agreement": 0.7861896838602329,
+      "category_agreement": 0.6198003327787022,
+      "majority_label_accuracy": 0.800332778702163
+    },
+    "k3": {
+      "label_agreement": 0.7714919578480312,
+      "category_agreement": 0.6161952301719357,
+      "majority_label_accuracy": 0.8103161397670549
+    },
+    "k5": {
+      "label_agreement": 0.7703826955074886,
+      "category_agreement": 0.6113144758735453,
+      "majority_label_accuracy": 0.8153078202995009
+    },
+    "k8": {
+      "label_agreement": 0.7707986688851913,
+      "category_agreement": 0.5942179700499168,
+      "majority_label_accuracy": 0.8336106489184693
+    }
+  },
+  "random": {
+    "k1": {
+      "label_agreement": 0.5574043261231281,
+      "category_agreement": 0.23793677204658903,
+      "majority_label_accuracy": 0.5574043261231281
+    },
+    "k2": {
+      "label_agreement": 0.586522462562396,
+      "category_agreement": 0.2504159733777038,
+      "majority_label_accuracy": 0.5574043261231281
+    },
+    "k3": {
+      "label_agreement": 0.5890183028286194,
+      "category_agreement": 0.25180255130338314,
+      "majority_label_accuracy": 0.6589018302828619
+    },
+    "k5": {
+      "label_agreement": 0.5893510815307843,
+      "category_agreement": 0.26655574043261215,
+      "majority_label_accuracy": 0.6955074875207987
+    },
+    "k8": {
+      "label_agreement": 0.5923460898502496,
+      "category_agreement": 0.26331114808652245,
+      "majority_label_accuracy": 0.7171381031613977
+    }
+  },
+  "timing_cpu_ms_per_query": {
+    "embed": 5.5873424292843925,
+    "faiss_search": 0.019934775377313814
+  }
+}

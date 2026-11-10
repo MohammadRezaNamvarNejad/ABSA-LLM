@@ -1,117 +1,78 @@
-# ABSA-LLM
+# ABSA-LLM: Does similarity-based demonstration retrieval help in-context ABSA?
 
-Comparative study of **large language models** on **Aspect-Based Sentiment Analysis (ABSA)** for restaurant reviews. Each notebook runs the same prompting setup—zero-shot, one-shot, and RAG-augmented (3-shot)—so you can compare models under a shared evaluation protocol.
+Code, data splits, demonstration selections and model outputs for the paper
 
-## What this project does
+> **Does Similarity-Based Demonstration Retrieval Help In-Context Aspect-Based Sentiment Classification? A Controlled Evaluation with Quantized Small Language Models**
+> M. R. Namvarnejad and B. Masoumi, Islamic Azad University, Qazvin Branch.
 
-Given a review sentence and a target aspect (e.g. *food*, *service*), the task is to predict sentiment toward that aspect as **positive**, **negative**, or **neutral**.
+The task is aspect-term sentiment classification (ATSC): given a sentence and an aspect term that occurs in it, predict `positive`, `negative` or `neutral`. No model is fine-tuned. Every model gets the same prompt template, decoding settings and output parser, and only the in-context demonstrations change between conditions.
 
-This repo does **not** fine-tune models. Everything is **prompt-based inference**: instructions + optional examples are sent to an LLM, and the reply is parsed into one of the three labels.
+## Datasets
+
+| Dataset | Source | Train | Test | Test neutral |
+|---|---|---|---|---|
+| `rest16` | SemEval-2016 Task 5, restaurants, subtask 1 (official train and gold test XML) | 1714 | 601 | 28 |
+| `lap14` | SemEval-2014 Task 4, laptops (ABSA-PyTorch `.seg` release, conflict labels removed) | 2328 | 638 | 169 |
+
+Demonstrations are only ever drawn from the training split, and the retrieval index never contains a test instance. `bench/prepared*/stats.json` lists the filtering counts and the train/test sentence overlaps. Each dataset has exactly one test sentence that also occurs in its training split, with the same aspect and label. The analysis reports every score both with and without that sentence.
+
+## Conditions
+
+| Group | Conditions |
+|---|---|
+| No demonstrations | `zero_shot`, `tplB_zero_shot` |
+| Fixed | `one_shot_fixed` (restaurants only), `three_shot_fixed` (one example per class) |
+| Random | `random_k3` (seed 42) plus seeds 1–4 (`random_k3_s1` … `_s4`), and `random_len_k3`, which matches the retrieved demonstrations in length |
+| Similarity retrieval | `rag_k{1,2,3,5,8}` (all-MiniLM-L6-v2 with cosine similarity over `Sentence | Target Aspect`), `rag_textkey_k3` (sentence-only key), `rag_rev_k3` (reversed order) |
+| Other selection strategies | `balanced_k3` (nearest example of each class), `mmr_k3` (diversity-aware), `rag_hybrid_k3` (cosine plus aspect overlap), `rag_bge_k3` (BGE-base encoder), `rag_senti_k3` (sentiment-tuned encoder), `rag_ce_k3` (cross-encoder re-ranking) |
+| Second prompt template | `tplB_zero_shot`, `tplB_rag_k3`, `tplB_random_k3` (multi-turn chat format with a compact instruction) |
+
+Models: Gemma-2-2B-it, Llama-3.2-3B-Instruct, Phi-3-mini-4k-instruct, Gemma-3-4B-it, Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3. All are run with 4-bit NF4 weights on one NVIDIA T4 (16 GB). Unquantized fp16 runs of Llama-3.2-3B, Gemma-2-2B and Phi-3-mini measure the effect of quantization. Gemma-3-4B is computed in fp32, because fp16 gives empty outputs; a bf16 variant is included for comparison. A partial zero-shot run of Gemini-3.1-Flash-Lite is also included.
+
+## Reproducing
+
+```bash
+pip install -U transformers accelerate bitsandbytes sentence-transformers faiss-cpu scikit-learn scipy pandas
+cd bench
+python prepare_data.py --dataset rest16      # writes prepared/ (extends retrieval.json without changing existing selections)
+python prepare_data.py --dataset lap14       # writes prepared_lap14/
+python run_llm.py --model gemma-2-2b --dataset rest16            # all conditions; resumable
+python run_revision.py                                           # every revision experiment, in order
+python analyze.py --dataset rest16 && python analyze.py --dataset lap14
+```
+
+Gated models (Gemma, Mistral) need a Hugging Face token in the `HF_TOKEN` environment variable. `bench/ABSA_benchmark.ipynb` runs the same steps in Google Colab.
+
+Each `results*/<model>/meta.json` records:
+- library versions (Python, PyTorch, CUDA, Transformers, bitsandbytes, Accelerate);
+- the GPU;
+- the exact Hugging Face model revision;
+- load time;
+- weight memory;
+- per-condition latency, prompt length and peak GPU memory.
+
+Latency is the wall-clock time of `model.generate` only. CUDA is synchronized before and after each batch of 8 left-padded prompts; tokenization and parsing are excluded.
+
+## Layout
 
 ```
-Review + aspect  →  prompt (zero / one / RAG)  →  LLM  →  {positive, negative, neutral}
-```
-
-For the RAG setting, similar training examples are retrieved from a vector index and injected into the prompt as in-context demonstrations.
-
-## Dataset
-
-All notebooks target the **SemEval-2016 Task 5** restaurant domain:
-
-- File: `ABSA16_Restaurants_Train_SB1_v2.xml`
-- Source: [SemEval-2016 ABSA](https://alt.qcri.org/semeval2016/task5/)
-
-The XML is parsed into `(sentence, aspect, polarity)` tuples. `NULL` targets and `conflict` labels are skipped where applicable. You need to download/upload the XML yourself—it is not bundled in this repository.
-
-## Unified benchmark protocol
-
-Every local-model notebook follows the same design choices so results are comparable across architectures:
-
-| Component | Setting |
-|-----------|---------|
-| Task | ABSA polarity for a given aspect |
-| Labels | `positive`, `negative`, `neutral` |
-| Prompting | Zero-shot, one-shot (fixed example), RAG (k=3 retrieved examples) |
-| RAG embedder | `sentence-transformers/all-MiniLM-L6-v2` |
-| Vector store | FAISS |
-| Retrieval | Top-3 similar training examples |
-| Generation | Deterministic (`temperature=0`, `do_sample=False`) |
-| Output parsing | Regex over allowed label tokens |
-| Message format | Single **user** message (no separate system role) |
-
-RAG examples are drawn from a held-out portion of the training XML. Exact train/test splits and sample counts differ slightly per notebook (e.g. 50 vs 100 vs 200 eval samples), so treat cross-notebook accuracy numbers as indicative, not a strict leaderboard.
-
-## Notebooks
-
-| Notebook | Model | Runtime |
-|----------|-------|---------|
-| [`Gemini3_1_Flash_Lite.ipynb`](Gemini3_1_Flash_Lite.ipynb) | Google Gemini 3.1 Flash Lite (API) | Colab + API key |
-| [`Gemma_2_2B_RAG.ipynb`](Gemma_2_2B_RAG.ipynb) | `google/gemma-2-2b-it` | Colab GPU (T4) |
-| [`Gemma_3_4BRAG.ipynb`](Gemma_3_4BRAG.ipynb) | `google/gemma-3-4b-it` | Colab GPU + HF token |
-| [`Llama_3_2_3B_RAG.ipynb`](Llama_3_2_3B_RAG.ipynb) | `meta-llama/Llama-3.2-3B-Instruct` | Colab GPU + HF token |
-| [`Mistral_7B_Instruct_v0_3_RAG.ipynb`](Mistral_7B_Instruct_v0_3_RAG.ipynb) | `mistralai/Mistral-7B-Instruct-v0.3` | Colab GPU |
-| [`Phi3_mini_RAG.ipynb`](Phi3_mini_RAG.ipynb) | `microsoft/Phi-3-mini-4k-instruct` | Colab GPU |
-| [`Qwen2_5_7B.ipynb`](Qwen2_5_7B.ipynb) | `unsloth/Qwen2.5-7B-Instruct-bnb-4bit` | Colab GPU |
-
-Each notebook is self-contained: install dependencies, load data, build the FAISS index, run the three strategies, and plot accuracy.
-
-## Quick start (Google Colab)
-
-1. Open any notebook in Colab (badge links are at the top of several notebooks).
-2. Set runtime to **GPU** (T4 is enough for 2B–7B quantized models).
-3. Upload `ABSA16_Restaurants_Train_SB1_v2.xml` to the runtime working directory.
-4. For gated models (Gemma, Llama), add a [Hugging Face token](https://huggingface.co/settings/tokens) in Colab **Secrets** as `HF_TOKEN`, or paste it where the notebook indicates.
-5. For Gemini, set your own Google AI API key in the client setup cell.
-6. Run all cells top to bottom.
-
-## Dependencies
-
-Typical stack across notebooks:
-
-- `transformers`, `accelerate`, `bitsandbytes` (local LLMs)
-- `sentence-transformers`, `faiss-cpu` (RAG)
-- `pandas`, `numpy`, `matplotlib`, `seaborn` (data + plots)
-- `scikit-learn` (accuracy / F1 in some notebooks)
-- `google-genai` (Gemini notebook only)
-
-Install lines are in the first code cell of each notebook.
-
-## Example results (from saved notebook runs)
-
-These numbers come from executed cells in this repo. Splits and sample sizes are not identical across notebooks.
-
-| Model | Zero-shot | One-shot | RAG (3-shot) |
-|-------|-----------|----------|--------------|
-| Gemini 3.1 Flash Lite | 94.0% | 94.0% | 96.0% |
-| Mistral-7B-Instruct-v0.3 | 92.0% | 96.0% | 94.0% |
-| Phi-3-mini-4k-instruct | 78.7% | 92.0% | 90.6% |
-| Gemma-2-2B-it | 86.0% | 84.0% | 76.0% |
-| Gemma-3-4B-it | 88.0% | 82.0% | 84.0% |
-| Llama-3.2-3B-Instruct | 84.0% | 76.0% | 86.0% |
-| Qwen2.5-7B-Instruct (4-bit) | 90.5% | 66.0% | 73.0% |
-
-Re-run the notebooks to reproduce or update these figures on your own hardware.
-
-## Project layout
-
-```
-ABSA-LLM/
-├── Gemini3_1_Flash_Lite.ipynb      # API-based Gemini eval
-├── Gemma_2_2B_RAG.ipynb            # Small open model baseline
-├── Gemma_3_4BRAG.ipynb             # Larger Gemma variant
-├── Llama_3_2_3B_RAG.ipynb          # Meta Llama 3.2 instruct
-├── Mistral_7B_Instruct_v0_3_RAG.ipynb
-├── Phi3_mini_RAG.ipynb             # Microsoft Phi-3 mini
-├── Qwen2_5_7B.ipynb                # Qwen 2.5 7B (4-bit)
-└── README.md
+bench/
+  prepare_data.py     data filtering, demonstration selection, retrieval-quality statistics
+  run_llm.py          prompting conditions, templates, generation, timing
+  run_revision.py     runs all revision experiments (resumable)
+  run_gemini.py       Gemini API counterpart
+  analyze.py          metrics, bootstrap CIs, McNemar/Holm tests, seed aggregates, error analysis
+  prepared*/          train/test instances, demonstration selections, statistics
+  results*/           one JSONL per model and condition (id, gold, prediction, raw output, prompt tokens)
+  analysis*/          summary, tests, seeds, neutral-class and error-analysis tables
+data/                 SemEval source files
+paper/                manuscript sources (docx builder)
+legacy notebooks      *_RAG.ipynb: exploratory notebooks of the first version (not used for the paper)
 ```
 
 ## Citation
 
-If you use the SemEval dataset, cite the original task:
+Please also cite the datasets:
 
-> Pontiki, M., et al. (2016). SemEval-2016 Task 5: Aspect Based Sentiment Analysis. *Proceedings of SemEval-2016*.
-
-## Author
-
-[Mohammad Reza Namvar Nejad](https://github.com/MohammadRezaNamvarNejad) — [ABSA-LLM](https://github.com/MohammadRezaNamvarNejad/ABSA-LLM)
+- M. Pontiki et al., "SemEval-2016 Task 5: Aspect based sentiment analysis," SemEval 2016.
+- M. Pontiki et al., "SemEval-2014 Task 4: Aspect based sentiment analysis," SemEval 2014.
