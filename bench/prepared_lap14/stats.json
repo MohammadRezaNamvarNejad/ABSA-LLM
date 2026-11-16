@@ -1,0 +1,33 @@
+{
+  "train": {
+    "sentences": 1482,
+    "instances_kept": 2328,
+    "label_distribution": {
+      "neutral": 464,
+      "positive": 994,
+      "negative": 870
+    },
+    "note": "conflict labels removed in the source files"
+  },
+  "test": {
+    "sentences": 418,
+    "instances_kept": 638,
+    "label_distribution": {
+      "positive": 341,
+      "negative": 128,
+      "neutral": 169
+    },
+    "note": "conflict labels removed in the source files"
+  },
+  "train_test_identical_sentences": 1,
+  "train_test_overlap": [
+    {
+      "test_id": "test:211",
+      "train_id": "train:979",
+      "text": "If you want more information on macs I suggest going to apple.com and heading towards the macbook page for more information on the applications .",
+      "same_aspect": true,
+      "same_label": true,
+      "retrieved_rank_cos": 0
+    }
+  ]
+}

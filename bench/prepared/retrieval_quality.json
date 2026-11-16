@@ -3,90 +3,485 @@
     "min": 0.9999998211860657,
     "max": 1.0000001192092896
   },
+  "timing_cpu_ms_per_query": {
+    "embed": 22.592451153078215,
+    "faiss_search": 0.10240969717136836
+  },
   "l2_equals_cos_top3_fraction": 0.9950083194675541,
   "cos": {
     "k1": {
       "label_agreement": 0.757071547420965,
       "category_agreement": 0.7520798668885191,
-      "majority_label_accuracy": 0.757071547420965
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 16.271214642262894,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
     },
     "k2": {
       "label_agreement": 0.7495840266222962,
       "category_agreement": 0.721297836938436,
-      "majority_label_accuracy": 0.757071547420965
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 33.41098169717138,
+      "neutral_share_for_neutral_queries": 0.08928571428571429
     },
     "k3": {
       "label_agreement": 0.7382140876317258,
       "category_agreement": 0.7004991680532452,
-      "majority_label_accuracy": 0.7670549084858569
+      "majority_label_accuracy": 0.7670549084858569,
+      "mean_demo_words": 51.422628951747086,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
     },
     "k5": {
       "label_agreement": 0.7354409317803676,
       "category_agreement": 0.6888519134775386,
-      "majority_label_accuracy": 0.778702163061564
+      "majority_label_accuracy": 0.778702163061564,
+      "mean_demo_words": 86.1414309484193,
+      "neutral_share_for_neutral_queries": 0.05714285714285714
     },
     "k8": {
       "label_agreement": 0.7327371048252912,
       "category_agreement": 0.675332778702163,
-      "majority_label_accuracy": 0.78369384359401
+      "majority_label_accuracy": 0.78369384359401,
+      "mean_demo_words": 138.16638935108153,
+      "neutral_share_for_neutral_queries": 0.049107142857142856
     }
   },
   "text_only": {
     "k1": {
       "label_agreement": 0.800332778702163,
       "category_agreement": 0.6505823627287853,
-      "majority_label_accuracy": 0.800332778702163
+      "majority_label_accuracy": 0.800332778702163,
+      "mean_demo_words": 19.505823627287853,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
     },
     "k2": {
       "label_agreement": 0.7861896838602329,
       "category_agreement": 0.6198003327787022,
-      "majority_label_accuracy": 0.800332778702163
+      "majority_label_accuracy": 0.800332778702163,
+      "mean_demo_words": 40.44259567387687,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
     },
     "k3": {
       "label_agreement": 0.7714919578480312,
       "category_agreement": 0.6161952301719357,
-      "majority_label_accuracy": 0.8103161397670549
+      "majority_label_accuracy": 0.8103161397670549,
+      "mean_demo_words": 61.991680532445926,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
     },
     "k5": {
       "label_agreement": 0.7703826955074886,
       "category_agreement": 0.6113144758735453,
-      "majority_label_accuracy": 0.8153078202995009
+      "majority_label_accuracy": 0.8153078202995009,
+      "mean_demo_words": 104.66389351081531,
+      "neutral_share_for_neutral_queries": 0.0642857142857143
     },
     "k8": {
       "label_agreement": 0.7707986688851913,
       "category_agreement": 0.5942179700499168,
-      "majority_label_accuracy": 0.8336106489184693
+      "majority_label_accuracy": 0.8336106489184693,
+      "mean_demo_words": 169.3144758735441,
+      "neutral_share_for_neutral_queries": 0.049107142857142856
     }
   },
   "random": {
     "k1": {
       "label_agreement": 0.5574043261231281,
       "category_agreement": 0.23793677204658903,
-      "majority_label_accuracy": 0.5574043261231281
+      "majority_label_accuracy": 0.5574043261231281,
+      "mean_demo_words": 22.061564059900167,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
     },
     "k2": {
       "label_agreement": 0.586522462562396,
       "category_agreement": 0.2504159733777038,
-      "majority_label_accuracy": 0.5574043261231281
+      "majority_label_accuracy": 0.5574043261231281,
+      "mean_demo_words": 44.249584026622294,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
     },
     "k3": {
       "label_agreement": 0.5890183028286194,
       "category_agreement": 0.25180255130338314,
-      "majority_label_accuracy": 0.6589018302828619
+      "majority_label_accuracy": 0.6589018302828619,
+      "mean_demo_words": 66.80865224625624,
+      "neutral_share_for_neutral_queries": 0.047619047619047616
     },
     "k5": {
       "label_agreement": 0.5893510815307843,
       "category_agreement": 0.26655574043261215,
-      "majority_label_accuracy": 0.6955074875207987
+      "majority_label_accuracy": 0.6955074875207987,
+      "mean_demo_words": 111.67554076539102,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
     },
     "k8": {
       "label_agreement": 0.5923460898502496,
       "category_agreement": 0.26331114808652245,
-      "majority_label_accuracy": 0.7171381031613977
+      "majority_label_accuracy": 0.7171381031613977,
+      "mean_demo_words": 178.49417637271213,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
     }
   },
-  "timing_cpu_ms_per_query": {
-    "embed": 5.5873424292843925,
-    "faiss_search": 0.019934775377313814
+  "random_s1": {
+    "k1": {
+      "label_agreement": 0.5723793677204659,
+      "category_agreement": 0.28286189683860236,
+      "majority_label_accuracy": 0.5723793677204659,
+      "mean_demo_words": 21.883527454242927,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
+    },
+    "k2": {
+      "label_agreement": 0.5923460898502496,
+      "category_agreement": 0.2853577371048253,
+      "majority_label_accuracy": 0.5723793677204659,
+      "mean_demo_words": 44.33444259567388,
+      "neutral_share_for_neutral_queries": 0.017857142857142856
+    },
+    "k3": {
+      "label_agreement": 0.5934553521907945,
+      "category_agreement": 0.28230726566833075,
+      "majority_label_accuracy": 0.6572379367720466,
+      "mean_demo_words": 66.43926788685525,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
+    },
+    "k5": {
+      "label_agreement": 0.5986688851913502,
+      "category_agreement": 0.2795341098169717,
+      "majority_label_accuracy": 0.7021630615640599,
+      "mean_demo_words": 109.7720465890183,
+      "neutral_share_for_neutral_queries": 0.021428571428571432
+    },
+    "k8": {
+      "label_agreement": 0.6021214642262895,
+      "category_agreement": 0.27391846921797003,
+      "majority_label_accuracy": 0.7237936772046589,
+      "mean_demo_words": 175.6173044925125,
+      "neutral_share_for_neutral_queries": 0.04017857142857143
+    }
+  },
+  "random_s2": {
+    "k1": {
+      "label_agreement": 0.5856905158069884,
+      "category_agreement": 0.259567387687188,
+      "majority_label_accuracy": 0.5856905158069884,
+      "mean_demo_words": 22.40099833610649,
+      "neutral_share_for_neutral_queries": 0.0
+    },
+    "k2": {
+      "label_agreement": 0.5998336106489185,
+      "category_agreement": 0.26455906821963393,
+      "majority_label_accuracy": 0.5856905158069884,
+      "mean_demo_words": 44.20133111480865,
+      "neutral_share_for_neutral_queries": 0.0
+    },
+    "k3": {
+      "label_agreement": 0.600665557404326,
+      "category_agreement": 0.2634498058790905,
+      "majority_label_accuracy": 0.6505823627287853,
+      "mean_demo_words": 65.6089850249584,
+      "neutral_share_for_neutral_queries": 0.011904761904761904
+    },
+    "k5": {
+      "label_agreement": 0.5966722129783713,
+      "category_agreement": 0.26522462562395976,
+      "majority_label_accuracy": 0.6888519134775375,
+      "mean_demo_words": 109.7820299500832,
+      "neutral_share_for_neutral_queries": 0.028571428571428574
+    },
+    "k8": {
+      "label_agreement": 0.6019134775374376,
+      "category_agreement": 0.2655990016638935,
+      "majority_label_accuracy": 0.718801996672213,
+      "mean_demo_words": 175.8053244592346,
+      "neutral_share_for_neutral_queries": 0.026785714285714284
+    }
+  },
+  "random_s3": {
+    "k1": {
+      "label_agreement": 0.5707154742096506,
+      "category_agreement": 0.24126455906821964,
+      "majority_label_accuracy": 0.5707154742096506,
+      "mean_demo_words": 22.51747088186356,
+      "neutral_share_for_neutral_queries": 0.0
+    },
+    "k2": {
+      "label_agreement": 0.5906821963394343,
+      "category_agreement": 0.25540765391014975,
+      "majority_label_accuracy": 0.5707154742096506,
+      "mean_demo_words": 45.12146422628952,
+      "neutral_share_for_neutral_queries": 0.017857142857142856
+    },
+    "k3": {
+      "label_agreement": 0.5934553521907938,
+      "category_agreement": 0.26455906821963404,
+      "majority_label_accuracy": 0.6505823627287853,
+      "mean_demo_words": 67.13976705490849,
+      "neutral_share_for_neutral_queries": 0.011904761904761904
+    },
+    "k5": {
+      "label_agreement": 0.5966722129783707,
+      "category_agreement": 0.2698835274542428,
+      "majority_label_accuracy": 0.7054908485856906,
+      "mean_demo_words": 111.28452579034942,
+      "neutral_share_for_neutral_queries": 0.028571428571428574
+    },
+    "k8": {
+      "label_agreement": 0.5929700499168054,
+      "category_agreement": 0.27142262895174707,
+      "majority_label_accuracy": 0.7088186356073212,
+      "mean_demo_words": 177.7171381031614,
+      "neutral_share_for_neutral_queries": 0.026785714285714284
+    }
+  },
+  "random_s4": {
+    "k1": {
+      "label_agreement": 0.5923460898502496,
+      "category_agreement": 0.24625623960066556,
+      "majority_label_accuracy": 0.5923460898502496,
+      "mean_demo_words": 21.6955074875208,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
+    },
+    "k2": {
+      "label_agreement": 0.5973377703826955,
+      "category_agreement": 0.23710482529118138,
+      "majority_label_accuracy": 0.5923460898502496,
+      "mean_demo_words": 43.78868552412646,
+      "neutral_share_for_neutral_queries": 0.08928571428571429
+    },
+    "k3": {
+      "label_agreement": 0.5917914586799782,
+      "category_agreement": 0.24736550194120904,
+      "majority_label_accuracy": 0.6505823627287853,
+      "mean_demo_words": 66.24625623960067,
+      "neutral_share_for_neutral_queries": 0.05952380952380952
+    },
+    "k5": {
+      "label_agreement": 0.5976705490848597,
+      "category_agreement": 0.2589018302828619,
+      "majority_label_accuracy": 0.6838602329450915,
+      "mean_demo_words": 109.98169717138103,
+      "neutral_share_for_neutral_queries": 0.05714285714285714
+    },
+    "k8": {
+      "label_agreement": 0.598585690515807,
+      "category_agreement": 0.25998336106489184,
+      "majority_label_accuracy": 0.7204658901830283,
+      "mean_demo_words": 177.64725457570717,
+      "neutral_share_for_neutral_queries": 0.04017857142857143
+    }
+  },
+  "random_len": {
+    "k1": {
+      "label_agreement": 0.6289517470881864,
+      "category_agreement": 0.2628951747088186,
+      "majority_label_accuracy": 0.6289517470881864,
+      "mean_demo_words": 16.995008319467555,
+      "neutral_share_for_neutral_queries": 0.10714285714285714
+    },
+    "k2": {
+      "label_agreement": 0.6189683860232945,
+      "category_agreement": 0.26206322795341097,
+      "majority_label_accuracy": 0.6289517470881864,
+      "mean_demo_words": 34.63893510815308,
+      "neutral_share_for_neutral_queries": 0.05357142857142857
+    },
+    "k3": {
+      "label_agreement": 0.6161952301719353,
+      "category_agreement": 0.25956738768718807,
+      "majority_label_accuracy": 0.6772046589018302,
+      "mean_demo_words": 52.16472545757072,
+      "neutral_share_for_neutral_queries": 0.047619047619047616
+    }
+  },
+  "balanced": {
+    "k1": {
+      "label_agreement": 0.757071547420965,
+      "category_agreement": 0.7520798668885191,
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 16.271214642262894,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
+    },
+    "k2": {
+      "label_agreement": 0.4733777038269551,
+      "category_agreement": 0.7063227953410982,
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 34.07154742096506,
+      "neutral_share_for_neutral_queries": 0.14285714285714285
+    },
+    "k3": {
+      "label_agreement": 0.33333333333333554,
+      "category_agreement": 0.6616749861342209,
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 51.18302828618968,
+      "neutral_share_for_neutral_queries": 0.3333333333333333
+    }
+  },
+  "mmr": {
+    "k1": {
+      "label_agreement": 0.757071547420965,
+      "category_agreement": 0.7520798668885191,
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 16.271214642262894,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
+    },
+    "k2": {
+      "label_agreement": 0.718801996672213,
+      "category_agreement": 0.6555740432612313,
+      "majority_label_accuracy": 0.757071547420965,
+      "mean_demo_words": 37.81198003327787,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
+    },
+    "k3": {
+      "label_agreement": 0.7138103161397676,
+      "category_agreement": 0.6372712146422627,
+      "majority_label_accuracy": 0.8069883527454242,
+      "mean_demo_words": 59.49584026622296,
+      "neutral_share_for_neutral_queries": 0.08333333333333333
+    }
+  },
+  "hybrid": {
+    "k1": {
+      "label_agreement": 0.7504159733777038,
+      "category_agreement": 0.8369384359400999,
+      "majority_label_accuracy": 0.7504159733777038,
+      "mean_demo_words": 16.928452579034943,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
+    },
+    "k2": {
+      "label_agreement": 0.740432612312812,
+      "category_agreement": 0.8169717138103162,
+      "majority_label_accuracy": 0.7504159733777038,
+      "mean_demo_words": 34.65557404326123,
+      "neutral_share_for_neutral_queries": 0.08928571428571429
+    },
+    "k3": {
+      "label_agreement": 0.729339988907378,
+      "category_agreement": 0.801442041042707,
+      "majority_label_accuracy": 0.7853577371048253,
+      "mean_demo_words": 52.9134775374376,
+      "neutral_share_for_neutral_queries": 0.08333333333333334
+    },
+    "k5": {
+      "label_agreement": 0.7227953410981717,
+      "category_agreement": 0.7840266222961743,
+      "majority_label_accuracy": 0.7853577371048253,
+      "mean_demo_words": 89.27454242928452,
+      "neutral_share_for_neutral_queries": 0.07142857142857142
+    },
+    "k8": {
+      "label_agreement": 0.7173460898502496,
+      "category_agreement": 0.7568635607321131,
+      "majority_label_accuracy": 0.7803660565723793,
+      "mean_demo_words": 143.0083194675541,
+      "neutral_share_for_neutral_queries": 0.0625
+    }
+  },
+  "bge": {
+    "k1": {
+      "label_agreement": 0.8419301164725458,
+      "category_agreement": 0.6938435940099834,
+      "majority_label_accuracy": 0.8419301164725458,
+      "mean_demo_words": 22.866888519134775,
+      "neutral_share_for_neutral_queries": 0.03571428571428571
+    },
+    "k2": {
+      "label_agreement": 0.8344425956738769,
+      "category_agreement": 0.6738768718801996,
+      "majority_label_accuracy": 0.8419301164725458,
+      "mean_demo_words": 45.590682196339436,
+      "neutral_share_for_neutral_queries": 0.08928571428571429
+    },
+    "k3": {
+      "label_agreement": 0.8341652800887412,
+      "category_agreement": 0.6533555185801448,
+      "majority_label_accuracy": 0.8585690515806988,
+      "mean_demo_words": 68.79866888519135,
+      "neutral_share_for_neutral_queries": 0.09523809523809523
+    },
+    "k5": {
+      "label_agreement": 0.8306156405990027,
+      "category_agreement": 0.6399334442595682,
+      "majority_label_accuracy": 0.870216306156406,
+      "mean_demo_words": 116.57737104825291,
+      "neutral_share_for_neutral_queries": 0.11428571428571431
+    },
+    "k8": {
+      "label_agreement": 0.8286189683860233,
+      "category_agreement": 0.6326955074875208,
+      "majority_label_accuracy": 0.8718801996672213,
+      "mean_demo_words": 188.4442595673877,
+      "neutral_share_for_neutral_queries": 0.12053571428571429
+    }
+  },
+  "senti": {
+    "k1": {
+      "label_agreement": 0.8652246256239601,
+      "category_agreement": 0.5773710482529119,
+      "majority_label_accuracy": 0.8652246256239601,
+      "mean_demo_words": 21.19134775374376,
+      "neutral_share_for_neutral_queries": 0.17857142857142858
+    },
+    "k2": {
+      "label_agreement": 0.8560732113144759,
+      "category_agreement": 0.5532445923460898,
+      "majority_label_accuracy": 0.8652246256239601,
+      "mean_demo_words": 42.77703826955075,
+      "neutral_share_for_neutral_queries": 0.16071428571428573
+    },
+    "k3": {
+      "label_agreement": 0.8541320022185257,
+      "category_agreement": 0.5407653910149746,
+      "majority_label_accuracy": 0.8768718801996672,
+      "mean_demo_words": 64.33277870216307,
+      "neutral_share_for_neutral_queries": 0.11904761904761905
+    },
+    "k5": {
+      "label_agreement": 0.8549084858569064,
+      "category_agreement": 0.5231281198003324,
+      "majority_label_accuracy": 0.891846921797005,
+      "mean_demo_words": 106.7720465890183,
+      "neutral_share_for_neutral_queries": 0.10714285714285714
+    },
+    "k8": {
+      "label_agreement": 0.8535773710482529,
+      "category_agreement": 0.49480033277870217,
+      "majority_label_accuracy": 0.8951747088186356,
+      "mean_demo_words": 172.74708818635608,
+      "neutral_share_for_neutral_queries": 0.125
+    }
+  },
+  "ce": {
+    "k1": {
+      "label_agreement": 0.7454242928452579,
+      "category_agreement": 0.7221297836938436,
+      "majority_label_accuracy": 0.7454242928452579,
+      "mean_demo_words": 19.90349417637271,
+      "neutral_share_for_neutral_queries": 0.14285714285714285
+    },
+    "k2": {
+      "label_agreement": 0.7437603993344426,
+      "category_agreement": 0.6921797004991681,
+      "majority_label_accuracy": 0.7454242928452579,
+      "mean_demo_words": 40.10149750415973,
+      "neutral_share_for_neutral_queries": 0.08928571428571429
+    },
+    "k3": {
+      "label_agreement": 0.7387687188019973,
+      "category_agreement": 0.6799778147531886,
+      "majority_label_accuracy": 0.7903494176372712,
+      "mean_demo_words": 60.43594009983361,
+      "neutral_share_for_neutral_queries": 0.08333333333333333
+    },
+    "k5": {
+      "label_agreement": 0.7417637271214655,
+      "category_agreement": 0.6658901830282871,
+      "majority_label_accuracy": 0.8036605657237936,
+      "mean_demo_words": 99.10316139767055,
+      "neutral_share_for_neutral_queries": 0.1
+    },
+    "k8": {
+      "label_agreement": 0.7360648918469218,
+      "category_agreement": 0.6580698835274542,
+      "majority_label_accuracy": 0.8169717138103162,
+      "mean_demo_words": 153.9767054908486,
+      "neutral_share_for_neutral_queries": 0.07589285714285714
+    }
   }
 }

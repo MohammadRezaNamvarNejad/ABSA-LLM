@@ -1,18 +1,116 @@
-import matplotlib; matplotlib.use("Agg")
+"""Figures for the revised paper, drawn from bench/analysis*/compact.txt.
+
+fig_k.png        accuracy / macro-F1 vs number of retrieved demonstrations (both datasets)
+fig_strat.png    accuracy change vs zero-shot for every demonstration-selection strategy (restaurants)
+fig_quality.png  label agreement of the selected demonstrations vs mean LLM accuracy (restaurants)
+"""
+import os
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-rows=[l.strip().split(";") for l in open("summary.txt")]
-d={(r[0],r[1]):r for r in rows}
-models=["gemma-2-2b","llama-3.2-3b","phi-3-mini","gemma-3-4b","qwen2.5-7b","mistral-7b"]
-names={"gemma-2-2b":"Gemma-2-2B","llama-3.2-3b":"Llama-3.2-3B","phi-3-mini":"Phi-3-mini","gemma-3-4b":"Gemma-3-4B","qwen2.5-7b":"Qwen2.5-7B","mistral-7b":"Mistral-7B"}
-ks=[0,1,2,3,5,8]
-plt.rcParams.update({"font.family":"Times New Roman","font.size":9})
-fig,axes=plt.subplots(1,2,figsize=(7.0,2.9))
-mk=["o","s","^","D","v","P"]
-for ax,idx,lab in ((axes[0],2,"Accuracy (%)"),(axes[1],5,"Macro-F1 (%)")):
-    for m,mm in zip(models,mk):
-        ys=[float(d[(m,"zero_shot" if k==0 else f"rag_k{k}")][idx])*100 for k in ks]
-        ax.plot(range(len(ks)),ys,marker=mm,ms=4,lw=1.2,label=names[m])
-    ax.set_xticks(range(len(ks))); ax.set_xticklabels(["0","1","2","3","5","8"])
-    ax.set_xlabel("retrieved demonstrations k (0 = zero-shot)"); ax.set_ylabel(lab); ax.grid(alpha=.3)
-h,l=axes[0].get_legend_handles_labels(); fig.legend(h,l,loc="lower center",ncol=6,fontsize=7.5,frameon=False)
-fig.tight_layout(rect=(0,0.08,1,1)); fig.savefig("k_ablation.png",dpi=300)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BENCH = os.path.join(HERE, "..", "bench")
+MODELS = ["gemma-2-2b", "llama-3.2-3b", "phi-3-mini", "gemma-3-4b", "qwen2.5-7b", "mistral-7b"]
+NAMES = {"gemma-2-2b": "Gemma-2-2B", "llama-3.2-3b": "Llama-3.2-3B", "phi-3-mini": "Phi-3-mini",
+         "gemma-3-4b": "Gemma-3-4B", "qwen2.5-7b": "Qwen2.5-7B", "mistral-7b": "Mistral-7B"}
+# validated categorical palette (fixed order) + one marker per model as secondary encoding
+COL = dict(zip(MODELS, ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"]))
+MK = dict(zip(MODELS, ["o", "s", "^", "D", "v", "P"]))
+INK, MUTED = "#222222", "#6b6b6b"
+
+
+def load(path):
+    S, Q = {}, []
+    sec = None
+    for line in open(path, encoding="utf-8"):
+        p = line.split()
+        if not p:
+            continue
+        if p[0].startswith("#"):
+            sec = p[0]
+            continue
+        if sec == "#S":
+            S[(p[0], p[1])] = {"acc": float(p[2]), "f1": float(p[7])}
+        elif sec == "#Q":
+            Q.append((p[0], float(p[1]), float(p[4]), float(p[5])))
+    return S, Q
+
+
+plt.rcParams.update({"font.family": "Times New Roman", "font.size": 8.5, "axes.edgecolor": MUTED,
+                     "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+                     "axes.spines.top": False, "axes.spines.right": False, "lines.linewidth": 1.3})
+R, QR = load(os.path.join(BENCH, "analysis", "compact.txt"))
+L, _ = load(os.path.join(BENCH, "analysis_lap14", "compact.txt"))
+
+# ---------------------------------------------------------------- Fig. k
+fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.6))
+for row, (S, ks, ds) in enumerate(((R, [0, 1, 2, 3, 5, 8], "Restaurants (SemEval-2016)"),
+                                   (L, [0, 1, 3, 8], "Laptops (SemEval-2014)"))):
+    for col, (key, lab) in enumerate((("acc", "Accuracy (%)"), ("f1", "Macro-F1 (%)"))):
+        ax = axes[row][col]
+        for m in MODELS:
+            pts = [(i, S[(m, "zero_shot" if k == 0 else f"rag_k{k}")][key]) for i, k in enumerate(ks)
+                   if (m, "zero_shot" if k == 0 else f"rag_k{k}") in S]
+            if len(pts) < 2:
+                continue
+            ax.plot([x for x, _ in pts], [y for _, y in pts], marker=MK[m], ms=4.5, color=COL[m],
+                    markeredgecolor="white", markeredgewidth=0.6, label=NAMES[m])
+        ax.set_xticks(range(len(ks)))
+        ax.set_xticklabels([str(k) for k in ks])
+        ax.grid(axis="y", color="#e6e6e6", lw=0.6)
+        ax.set_ylabel(lab)
+        ax.set_title(ds, fontsize=8.5, color=INK, loc="left")
+        if row == 1:
+            ax.set_xlabel("retrieved demonstrations k (0 = zero-shot)")
+h, l = axes[0][0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=6, fontsize=7.5, frameon=False)
+fig.tight_layout(rect=(0, 0.05, 1, 1))
+fig.savefig(os.path.join(HERE, "fig_k.png"), dpi=300)
+
+# ---------------------------------------------------------------- Fig. strategies (restaurants)
+STRAT = [("three_shot_fixed", "Fixed 3-shot"), ("random_len_k3", "Random, length-matched"),
+         ("rag_k3", "Similarity (MiniLM)"), ("rag_textkey_k3", "Similarity, sentence key"),
+         ("rag_rev_k3", "Similarity, reversed order"), ("rag_hybrid_k3", "Hybrid (cos + aspect)"),
+         ("rag_bge_k3", "Similarity (BGE)"), ("rag_senti_k3", "Similarity (sentiment enc.)"),
+         ("rag_ce_k3", "Cross-encoder re-rank"), ("mmr_k3", "MMR (diversity)"),
+         ("balanced_k3", "Class-balanced")]
+fig, ax = plt.subplots(figsize=(3.5, 4.6))
+n = len(STRAT) + 1
+off = {m: (i - 2.5) * 0.13 for i, m in enumerate(MODELS)}
+for m in MODELS:
+    z = R[(m, "zero_shot")]["acc"]
+    seeds = [R[(m, c)]["acc"] - z for c in ("random_k3", "random_k3_s1", "random_k3_s2", "random_k3_s3", "random_k3_s4")
+             if (m, c) in R]
+    ax.plot([min(seeds), max(seeds)], [off[m], off[m]], color=COL[m], lw=2.2, alpha=0.55, solid_capstyle="round")
+    ax.plot([sum(seeds) / len(seeds)], [off[m]], marker=MK[m], ms=5, color=COL[m], markeredgecolor="white",
+            markeredgewidth=0.6, label=NAMES[m])
+    for j, (c, _) in enumerate(STRAT, start=1):
+        if (m, c) in R:
+            ax.plot([R[(m, c)]["acc"] - z], [j + off[m]], marker=MK[m], ms=5, color=COL[m],
+                    markeredgecolor="white", markeredgewidth=0.6)
+ax.axvline(0, color=INK, lw=0.8)
+ax.set_yticks(range(n))
+ax.set_yticklabels(["Random, 5 seeds"] + [s for _, s in STRAT], fontsize=7.5)
+ax.invert_yaxis()
+ax.grid(axis="x", color="#e6e6e6", lw=0.6)
+ax.set_xlabel("accuracy change vs. zero-shot (points)", fontsize=8)
+h, l = ax.get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=3, fontsize=7, frameon=False, handletextpad=0.3, columnspacing=0.8)
+fig.tight_layout(rect=(0, 0.09, 1, 1))
+fig.savefig(os.path.join(HERE, "fig_strat.png"), dpi=300)
+
+# ---------------------------------------------------------------- Fig. quality
+LBL = {"rag_k3": "MiniLM", "rag_textkey_k3": "sentence key", "random_k3": "random", "random_len_k3": "random, len.",
+       "balanced_k3": "balanced", "mmr_k3": "MMR", "rag_hybrid_k3": "hybrid", "rag_bge_k3": "BGE",
+       "rag_senti_k3": "sentiment enc.", "rag_ce_k3": "cross-enc."}
+fig, ax = plt.subplots(figsize=(3.4, 2.5))
+for c, agree, acc, f1 in QR:
+    ax.plot(agree, acc, "o", ms=5, color="#2a78d6", markeredgecolor="white", markeredgewidth=0.6)
+    ax.annotate(LBL.get(c, c), (agree, acc), xytext=(3, 3), textcoords="offset points", fontsize=6.5, color=INK)
+ax.set_xlabel("demonstrations sharing the query label (%)")
+ax.set_ylabel("mean accuracy of 6 models (%)")
+ax.grid(color="#e6e6e6", lw=0.6)
+fig.tight_layout()
+fig.savefig(os.path.join(HERE, "fig_quality.png"), dpi=300)
+print("figures written")

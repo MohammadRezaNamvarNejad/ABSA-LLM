@@ -1,0 +1,249 @@
+{
+  "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "quantization": "nf4-4bit-doublequant",
+  "gpu": "Tesla T4",
+  "load_seconds": 66.81121024499953,
+  "model_memory_footprint_gb": 4.027064832,
+  "gpu_allocated_after_load_gb": 4.142999552,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "conditions": {
+    "zero_shot": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 74.16243428500184,
+      "ms_per_instance": 123.39839315308124,
+      "mean_prompt_tokens": 101.80532445923461,
+      "generated_tokens_per_second": 8.306091971479098,
+      "peak_gpu_memory_gb": 4.620437504
+    },
+    "one_shot_fixed": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 96.25270556000487,
+      "ms_per_instance": 160.15425217970858,
+      "mean_prompt_tokens": 145.8053244592346,
+      "generated_tokens_per_second": 6.617995788210733,
+      "peak_gpu_memory_gb": 4.70234112
+    },
+    "three_shot_fixed": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 134.54283263699745,
+      "ms_per_instance": 223.86494615141007,
+      "mean_prompt_tokens": 184.8053244592346,
+      "generated_tokens_per_second": 6.406881608667438,
+      "peak_gpu_memory_gb": 4.770044928
+    },
+    "rag_k1": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 98.85983426400435,
+      "ms_per_instance": 164.49223671215364,
+      "mean_prompt_tokens": 148.18302828618968,
+      "generated_tokens_per_second": 6.35242820985246,
+      "peak_gpu_memory_gb": 4.747786752
+    },
+    "rag_k2": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 131.33439154499956,
+      "ms_per_instance": 218.52644183860158,
+      "mean_prompt_tokens": 182.3361064891847,
+      "generated_tokens_per_second": 5.87812522613688,
+      "peak_gpu_memory_gb": 4.881855488
+    },
+    "rag_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 153.44861641100124,
+      "ms_per_instance": 255.3221570898523,
+      "mean_prompt_tokens": 217.45257903494178,
+      "generated_tokens_per_second": 5.4415609572100125,
+      "peak_gpu_memory_gb": 5.018829824
+    },
+    "rag_k5": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 186.42017881899574,
+      "ms_per_instance": 310.1833258219563,
+      "mean_prompt_tokens": 286.5307820299501,
+      "generated_tokens_per_second": 4.334294737398175,
+      "peak_gpu_memory_gb": 5.297738752
+    },
+    "rag_k8": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 238.02313952600434,
+      "ms_per_instance": 396.04515728120526,
+      "mean_prompt_tokens": 389.8569051580699,
+      "generated_tokens_per_second": 3.0921363421458063,
+      "peak_gpu_memory_gb": 5.770448896
+    },
+    "rag_textkey_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 166.93764297600046,
+      "ms_per_instance": 277.7664608585698,
+      "mean_prompt_tokens": 232.13810316139768,
+      "generated_tokens_per_second": 5.540991136031441,
+      "peak_gpu_memory_gb": 5.052470784
+    },
+    "random_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 163.15637568700186,
+      "ms_per_instance": 271.47483475374685,
+      "mean_prompt_tokens": 237.85357737104826,
+      "generated_tokens_per_second": 5.130047762311755,
+      "peak_gpu_memory_gb": 4.937281536
+    },
+    "random_k3_s1": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 152.54851160600083,
+      "ms_per_instance": 253.82447854575844,
+      "mean_prompt_tokens": 237.44925124792013,
+      "generated_tokens_per_second": 5.827654368048448,
+      "peak_gpu_memory_gb": 5.00141312
+    },
+    "random_k3_s2": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 152.34019858300235,
+      "ms_per_instance": 253.47786785857295,
+      "mean_prompt_tokens": 236.29950083194674,
+      "generated_tokens_per_second": 5.861880241106881,
+      "peak_gpu_memory_gb": 4.927343104
+    },
+    "random_k3_s3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 149.5342742690009,
+      "ms_per_instance": 248.80910860066703,
+      "mean_prompt_tokens": 238.08985024958403,
+      "generated_tokens_per_second": 5.824751577910069,
+      "peak_gpu_memory_gb": 4.946034176
+    },
+    "random_k3_s4": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 150.5738218999868,
+      "ms_per_instance": 250.53880515804792,
+      "mean_prompt_tokens": 236.76039933444258,
+      "generated_tokens_per_second": 5.831026860586561,
+      "peak_gpu_memory_gb": 4.937313792
+    },
+    "random_len_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 149.082757907001,
+      "ms_per_instance": 248.0578334559085,
+      "mean_prompt_tokens": 219.02662229617306,
+      "generated_tokens_per_second": 6.171069095554989,
+      "peak_gpu_memory_gb": 4.981148672
+    },
+    "balanced_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 143.44382322199817,
+      "ms_per_instance": 238.67524662562093,
+      "mean_prompt_tokens": 216.4758735440932,
+      "generated_tokens_per_second": 5.883836480667411,
+      "peak_gpu_memory_gb": 4.929508352
+    },
+    "mmr_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 141.13511135100816,
+      "ms_per_instance": 234.8337959251384,
+      "mean_prompt_tokens": 228.2262895174709,
+      "generated_tokens_per_second": 5.363654676385336,
+      "peak_gpu_memory_gb": 4.947451904
+    },
+    "rag_hybrid_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 140.01214675498886,
+      "ms_per_instance": 232.96530242094656,
+      "mean_prompt_tokens": 218.98502495840268,
+      "generated_tokens_per_second": 5.642367596737467,
+      "peak_gpu_memory_gb": 5.020566528
+    },
+    "rag_bge_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 150.42479536698738,
+      "ms_per_instance": 250.2908408768509,
+      "mean_prompt_tokens": 239.46089850249584,
+      "generated_tokens_per_second": 5.431285434072134,
+      "peak_gpu_memory_gb": 5.055428096
+    },
+    "rag_senti_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 147.62877695300085,
+      "ms_per_instance": 245.6385639816986,
+      "mean_prompt_tokens": 234.8369384359401,
+      "generated_tokens_per_second": 5.77123253057392,
+      "peak_gpu_memory_gb": 5.12179456
+    },
+    "rag_ce_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 140.38389273199937,
+      "ms_per_instance": 233.583848139766,
+      "mean_prompt_tokens": 228.64392678868552,
+      "generated_tokens_per_second": 5.370986552135491,
+      "peak_gpu_memory_gb": 5.019482624
+    },
+    "rag_rev_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 136.01086534200658,
+      "ms_per_instance": 226.3075962429394,
+      "mean_prompt_tokens": 217.45257903494178,
+      "generated_tokens_per_second": 5.543674750572513,
+      "peak_gpu_memory_gb": 5.020566528
+    },
+    "tplB_zero_shot": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 60.163200696992135,
+      "ms_per_instance": 100.10515922960421,
+      "mean_prompt_tokens": 64.23128119800333,
+      "generated_tokens_per_second": 19.18116035435087,
+      "peak_gpu_memory_gb": 4.554938368
+    },
+    "tplB_rag_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 124.96724534399982,
+      "ms_per_instance": 207.9321885923458,
+      "mean_prompt_tokens": 141.43926788685525,
+      "generated_tokens_per_second": 9.338447020957979,
+      "peak_gpu_memory_gb": 4.885675008
+    },
+    "tplB_random_k3": {
+      "n": 601,
+      "batch_size": 8,
+      "seconds_total": 139.49371733499356,
+      "ms_per_instance": 232.1026910732006,
+      "mean_prompt_tokens": 161.69384359401,
+      "generated_tokens_per_second": 8.982483397377145,
+      "peak_gpu_memory_gb": 4.806457856
+    }
+  },
+  "compute_dtype": "torch.float16",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92800,
+    "transformers": "5.22.1",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0",
+    "gpu": "Tesla T4",
+    "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+  }
+}

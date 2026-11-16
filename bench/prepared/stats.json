@@ -28,5 +28,15 @@
       "negative": 113
     }
   },
-  "train_test_identical_sentences": 1
+  "train_test_identical_sentences": 1,
+  "train_test_overlap": [
+    {
+      "test_id": "test:en_SnoozeanAMEatery_480032670:4:4:14",
+      "train_id": "train:P#7:2:4:14",
+      "text": "The atmosphere was great.",
+      "same_aspect": true,
+      "same_label": true,
+      "retrieved_rank_cos": 0
+    }
+  ]
 }
