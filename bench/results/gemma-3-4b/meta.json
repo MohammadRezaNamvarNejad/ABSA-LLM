@@ -3,7 +3,7 @@
   "quantization": "nf4-4bit-doublequant",
   "compute_dtype": "torch.float32",
   "gpu": "Tesla T4",
-  "load_seconds": 44.21794733999923,
+  "load_seconds": 233.7301431320002,
   "model_memory_footprint_gb": 4.531357124,
   "gpu_allocated_after_load_gb": 4.593580032,
   "torch": "2.14.1+cu130",
@@ -242,7 +242,7 @@
     "cudnn": 92800,
     "transformers": "5.22.1",
     "bitsandbytes": "0.50.2",
-    "accelerate": "1.15.0",
+    "accelerate": "1.16.0",
     "gpu": "Tesla T4",
     "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767"
   }

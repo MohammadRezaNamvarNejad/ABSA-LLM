@@ -89,10 +89,10 @@ const weak = [
 
 const other = [
   ["Gemma-3: fp16 vs fp32 compute — effect on performance and memory.",
-   "fp16 compute gives empty outputs for Gemma-3-4B (overflow), so it was run with fp32 compute; its latency (261 ms/instance zero-shot) and peak memory (5.25 GB) are reported. A bf16-compute variant has been added to the pipeline to quantify the trade-off; its results enter Table XI automatically.",
+   "fp16 compute gives empty outputs for Gemma-3-4B (overflow), so it was run with fp32 compute; its latency (261 ms/instance zero-shot) and peak memory (5.25 GB) are reported. A bf16-compute variant was added (Table XI): it gives identical zero-shot predictions and 99.8% identical predictions with retrieval, and lowers peak memory from 5.25 to 3.57 GB, but is 62% slower on the T4, which has no native bf16 support. The choice of fp32 compute therefore does not affect any reported accuracy.",
    "IV-B; V-I; Table XI"],
   ["Quantization: test on 2–3 more models.",
-   "Unquantized fp16 runs were added for Gemma-2-2B and Phi-3-mini in addition to Llama-3.2-3B, with paired McNemar tests and paired CIs against NF4 (Table XI). For Llama-3.2-3B, NF4 used 66% less weight memory and was 2.8 points more accurate zero-shot (p < 0.001).",
+   "Unquantized fp16 runs were added for Gemma-2-2B and Phi-3-mini in addition to Llama-3.2-3B, with paired McNemar tests and paired CIs against NF4 (Table XI). NF4 used 58–71% less weight memory. Accuracy differences between fp16 and NF4 range from −2.8 to +1.5 points in both directions (NF4 Llama-3.2-3B 2.8 points better zero-shot, p < 0.001; fp16 Gemma-2-2B 1.5 points better with retrieval, p = 0.02 uncorrected; the other four comparisons not significant), the two versions agree on 93.5–99.0% of predictions, and retrieval is below zero-shot in both precisions for all three models, so quantization does not affect the conclusions.",
    "V-I; Table XI"],
   ["Environment: Transformers, bitsandbytes, PyTorch, CUDA versions, checkpoints, batch/padding, latency method.",
    "Section IV-B lists Python 3.13, PyTorch 2.14.1, CUDA 13.0, cuDNN 9.28, Transformers 5.22.1, bitsandbytes 0.50.2, Accelerate 1.15.0, batch size 8 with left padding, and the latency definition (generate call only, CUDA-synchronized, excluding tokenization and retrieval). Table III gives each checkpoint with its Hugging Face revision hash.",
@@ -104,7 +104,7 @@ const other = [
    "Section III-E defines one confirmatory family of seven planned comparisons per model and dataset (H1–H5) and two exploratory families corrected separately. Every comparison reports Δaccuracy with a paired bootstrap 95% CI (Table V) and Δmacro-F1 with its paired CI (released files).",
    "III-E; Table V"],
   ["Prompt templates: test different templates.",
-   "Added template B (multi-turn chat, compact instruction, demonstrations as user/assistant turns) for zero-shot, retrieval and random. The answer to H1 is the same under both templates (H5); the template itself matters more than retrieval for some models.",
+   "Added template B (multi-turn chat, compact instruction, demonstrations as user/assistant turns) for zero-shot and retrieval on both domains and for random demonstrations on restaurants (Table IX). The answer to H1 is the same under both templates with one exception, which we report openly: on laptops, retrieval improves Mistral-7B under template B by 5.3 points (Holm p = 0.005), because its template-B zero-shot prompt recognizes only 14% of neutral items; under template A the same model gains 3.2 points from random but not from retrieved demonstrations, which points to the presence of examples rather than their similarity (Section V-E). The template itself matters more than retrieval for some models.",
    "III-C; V-E; Table IX"],
 ];
 

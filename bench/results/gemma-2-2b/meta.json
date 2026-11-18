@@ -2,7 +2,7 @@
   "hf_id": "google/gemma-2-2b-it",
   "quantization": "nf4-4bit-doublequant",
   "gpu": "Tesla T4",
-  "load_seconds": 28.15161200700095,
+  "load_seconds": 67.95019275799996,
   "model_memory_footprint_gb": 2.19227085,
   "gpu_allocated_after_load_gb": 2.227861504,
   "torch": "2.14.1+cu130",
@@ -242,7 +242,7 @@
     "cudnn": 92800,
     "transformers": "5.22.1",
     "bitsandbytes": "0.50.2",
-    "accelerate": "1.15.0",
+    "accelerate": "1.16.0",
     "gpu": "Tesla T4",
     "model_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
   }

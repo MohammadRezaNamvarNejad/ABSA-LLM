@@ -2,7 +2,7 @@
   "hf_id": "microsoft/Phi-3-mini-4k-instruct",
   "quantization": "nf4-4bit-doublequant",
   "gpu": "Tesla T4",
-  "load_seconds": 37.548829717001354,
+  "load_seconds": 122.86718468999993,
   "model_memory_footprint_gb": 2.206341504,
   "gpu_allocated_after_load_gb": 2.264129536,
   "torch": "2.14.1+cu130",
@@ -242,7 +242,7 @@
     "cudnn": 92800,
     "transformers": "5.22.1",
     "bitsandbytes": "0.50.2",
-    "accelerate": "1.15.0",
+    "accelerate": "1.16.0",
     "gpu": "Tesla T4",
     "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e"
   }

@@ -3,7 +3,7 @@
   "quantization": "nf4-4bit-doublequant",
   "compute_dtype": "torch.float16",
   "gpu": "Tesla T4",
-  "load_seconds": 38.11425609900107,
+  "load_seconds": 36.982823396000185,
   "model_memory_footprint_gb": 2.206341504,
   "gpu_allocated_after_load_gb": 2.264129536,
   "torch": "2.14.1+cu130",
@@ -14,7 +14,7 @@
     "cudnn": 92800,
     "transformers": "5.22.1",
     "bitsandbytes": "0.50.2",
-    "accelerate": "1.15.0",
+    "accelerate": "1.16.0",
     "gpu": "Tesla T4",
     "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e"
   },
@@ -100,6 +100,24 @@
       "mean_prompt_tokens": 454.37147335423197,
       "generated_tokens_per_second": 8.82223888384428,
       "peak_gpu_memory_gb": 5.969874432
+    },
+    "tplB_zero_shot": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 33.876392227000906,
+      "ms_per_instance": 53.09779345924907,
+      "mean_prompt_tokens": 63.525078369905955,
+      "generated_tokens_per_second": 39.88027978148146,
+      "peak_gpu_memory_gb": 2.873090048
+    },
+    "tplB_rag_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 62.24051124700054,
+      "ms_per_instance": 97.55566026175633,
+      "mean_prompt_tokens": 157.17084639498432,
+      "generated_tokens_per_second": 20.501116948352383,
+      "peak_gpu_memory_gb": 3.753219072
     }
   }
 }

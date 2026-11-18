@@ -2,7 +2,7 @@
   "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
   "quantization": "nf4-4bit-doublequant",
   "gpu": "Tesla T4",
-  "load_seconds": 66.81121024499953,
+  "load_seconds": 230.7586505989998,
   "model_memory_footprint_gb": 4.027064832,
   "gpu_allocated_after_load_gb": 4.142999552,
   "torch": "2.14.1+cu130",
@@ -242,7 +242,7 @@
     "cudnn": 92800,
     "transformers": "5.22.1",
     "bitsandbytes": "0.50.2",
-    "accelerate": "1.15.0",
+    "accelerate": "1.16.0",
     "gpu": "Tesla T4",
     "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
   }

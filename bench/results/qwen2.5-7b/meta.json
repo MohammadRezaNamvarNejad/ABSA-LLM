@@ -2,7 +2,7 @@
   "hf_id": "Qwen/Qwen2.5-7B-Instruct",
   "quantization": "nf4-4bit-doublequant",
   "gpu": "Tesla T4",
-  "load_seconds": 70.92994997200003,
+  "load_seconds": 288.19105525300006,
   "model_memory_footprint_gb": 5.443300864,
   "gpu_allocated_after_load_gb": 5.55996672,
   "torch": "2.14.1+cu130",
@@ -242,7 +242,7 @@
     "cudnn": 92800,
     "transformers": "5.22.1",
     "bitsandbytes": "0.50.2",
-    "accelerate": "1.15.0",
+    "accelerate": "1.16.0",
     "gpu": "Tesla T4",
     "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28"
   }
