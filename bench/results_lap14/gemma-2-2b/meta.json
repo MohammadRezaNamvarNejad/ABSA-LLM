@@ -3,7 +3,7 @@
   "quantization": "nf4-4bit-doublequant",
   "compute_dtype": "torch.float16",
   "gpu": "Tesla T4",
-  "load_seconds": 27.06521830099973,
+  "load_seconds": 88.15578934899997,
   "model_memory_footprint_gb": 2.19227085,
   "gpu_allocated_after_load_gb": 2.227861504,
   "torch": "2.14.1+cu130",
@@ -127,6 +127,114 @@
       "mean_prompt_tokens": 165.25862068965517,
       "generated_tokens_per_second": 49.964735110145305,
       "peak_gpu_memory_gb": 2.76529152
+    },
+    "random_k3_s3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 58.48557407600015,
+      "ms_per_instance": 91.67017880250808,
+      "mean_prompt_tokens": 222.18965517241378,
+      "generated_tokens_per_second": 43.63469180765426,
+      "peak_gpu_memory_gb": 2.730848256
+    },
+    "random_k3_s4": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 63.779325091000715,
+      "ms_per_instance": 99.9675941865215,
+      "mean_prompt_tokens": 221.6253918495298,
+      "generated_tokens_per_second": 40.01296652730005,
+      "peak_gpu_memory_gb": 2.75184128
+    },
+    "rag_k2": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 52.99878037599922,
+      "ms_per_instance": 83.07018867711476,
+      "mean_prompt_tokens": 166.20219435736678,
+      "generated_tokens_per_second": 48.15205146033298,
+      "peak_gpu_memory_gb": 2.691378176
+    },
+    "rag_k5": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 73.64888176799934,
+      "ms_per_instance": 115.43711875861965,
+      "mean_prompt_tokens": 266.0658307210031,
+      "generated_tokens_per_second": 34.65089949415704,
+      "peak_gpu_memory_gb": 3.026694656
+    },
+    "rag_textkey_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 62.02130950200046,
+      "ms_per_instance": 97.21208385893489,
+      "mean_prompt_tokens": 208.93416927899688,
+      "generated_tokens_per_second": 41.14714798012587,
+      "peak_gpu_memory_gb": 2.784600064
+    },
+    "mmr_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 61.951414708000016,
+      "ms_per_instance": 97.10253089028215,
+      "mean_prompt_tokens": 206.30564263322884,
+      "generated_tokens_per_second": 41.19357099476294,
+      "peak_gpu_memory_gb": 2.754202624
+    },
+    "rag_hybrid_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 60.76524388099995,
+      "ms_per_instance": 95.24332896708455,
+      "mean_prompt_tokens": 201.16457680250784,
+      "generated_tokens_per_second": 41.99769205234702,
+      "peak_gpu_memory_gb": 2.817167872
+    },
+    "rag_bge_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 64.42819460299961,
+      "ms_per_instance": 100.98463103918434,
+      "mean_prompt_tokens": 218.48902821316614,
+      "generated_tokens_per_second": 39.609987765840415,
+      "peak_gpu_memory_gb": 2.8132608
+    },
+    "rag_senti_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 61.65036953999936,
+      "ms_per_instance": 96.63067326018708,
+      "mean_prompt_tokens": 208.53291536050156,
+      "generated_tokens_per_second": 41.39472348733023,
+      "peak_gpu_memory_gb": 3.046193152
+    },
+    "rag_ce_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 62.967651398998896,
+      "ms_per_instance": 98.69537836833683,
+      "mean_prompt_tokens": 211.49529780564262,
+      "generated_tokens_per_second": 40.52874679776565,
+      "peak_gpu_memory_gb": 2.935429632
+    },
+    "rag_rev_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 60.21993911000004,
+      "ms_per_instance": 94.38861929467092,
+      "mean_prompt_tokens": 199.36520376175548,
+      "generated_tokens_per_second": 42.377990375221394,
+      "peak_gpu_memory_gb": 2.817168384
+    },
+    "tplB_random_k3": {
+      "n": 638,
+      "batch_size": 8,
+      "seconds_total": 57.37010351000049,
+      "ms_per_instance": 89.92179233542396,
+      "mean_prompt_tokens": 186.45611285266457,
+      "generated_tokens_per_second": 44.50052978473314,
+      "peak_gpu_memory_gb": 2.682289664
     }
   }
 }

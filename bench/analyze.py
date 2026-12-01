@@ -50,6 +50,8 @@ FAMILIES = {
     "selection_vs_zero_shot": [(c, "zero_shot") for c in
                                ["balanced_k3", "mmr_k3", "rag_hybrid_k3", "rag_bge_k3", "rag_senti_k3",
                                 "rag_ce_k3", "rag_rev_k3", "random_len_k3", "three_shot_fixed"]],
+    # exploratory, added in the second round: is a template-B gain due to similarity or to demonstrations?
+    "template_b": [("tplB_rag_k3", "tplB_random_k3"), ("tplB_random_k3", "tplB_zero_shot")],
 }
 
 
