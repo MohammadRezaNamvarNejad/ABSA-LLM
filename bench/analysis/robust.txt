@@ -1,0 +1,83 @@
+#DS rest16 B=5000 delta=2.0
+#POOL model dpool lo hi p pholm seedmin seedmax nseedsig_pos nseedsig_neg
+gemma-2-2b -1.30 -2.93 0.27 0.11 0.442 -2.00 -0.50 0 0
+llama-3.2-3b -0.03 -2.46 2.43 0.995 0.995 -0.33 0.50 0 0
+phi-3-mini -1.23 -2.76 0.30 0.119 0.442 -1.50 -0.67 0 0
+gemma-3-4b 0.73 -0.90 2.40 0.396 0.791 0.17 1.16 0 0
+qwen2.5-7b 1.56 -0.13 3.33 0.0788 0.394 0.83 2.16 0 0
+mistral-7b -2.03 -3.63 -0.60 0.0084 0.0504 -2.33 -1.66 0 1
+#SEED model seed d p pholm
+gemma-2-2b random_k3 -1.16 0.281 0.562
+gemma-2-2b random_k3_s1 -0.50 0.711 0.711
+gemma-2-2b random_k3_s2 -1.33 0.185 0.555
+gemma-2-2b random_k3_s3 -2.00 0.029 0.145
+gemma-2-2b random_k3_s4 -1.50 0.136 0.544
+llama-3.2-3b random_k3 0.50 0.818 1
+llama-3.2-3b random_k3_s1 0.00 1 1
+llama-3.2-3b random_k3_s2 -0.17 1 1
+llama-3.2-3b random_k3_s3 -0.33 0.91 1
+llama-3.2-3b random_k3_s4 -0.17 1 1
+phi-3-mini random_k3 -1.33 0.134 0.61
+phi-3-mini random_k3_s1 -1.16 0.265 0.61
+phi-3-mini random_k3_s2 -0.67 0.523 0.61
+phi-3-mini random_k3_s3 -1.50 0.122 0.61
+phi-3-mini random_k3_s4 -1.50 0.122 0.61
+gemma-3-4b random_k3 0.83 0.442 1
+gemma-3-4b random_k3_s1 0.67 0.608 1
+gemma-3-4b random_k3_s2 1.16 0.337 1
+gemma-3-4b random_k3_s3 0.17 1 1
+gemma-3-4b random_k3_s4 0.83 0.458 1
+qwen2.5-7b random_k3 1.50 0.163 0.397
+qwen2.5-7b random_k3_s1 1.66 0.132 0.397
+qwen2.5-7b random_k3_s2 0.83 0.487 0.487
+qwen2.5-7b random_k3_s3 2.16 0.0351 0.175
+qwen2.5-7b random_k3_s4 1.66 0.0987 0.395
+mistral-7b random_k3 -2.16 0.0294 0.118
+mistral-7b random_k3_s1 -1.66 0.0639 0.128
+mistral-7b random_k3_s2 -2.16 0.0294 0.118
+mistral-7b random_k3_s3 -2.33 0.00936 0.0468
+mistral-7b random_k3_s4 -1.83 0.0708 0.128
+#EQ model a b d lo90 hi90 lo95 hi95 equiv gain_excluded
+gemma-2-2b rag_k3 zero_shot -2.83 -4.16 -1.50 -4.49 -1.16 0 1
+gemma-2-2b rag_k3 POOLED -1.30 -2.56 -0.03 -2.80 0.13 0 1
+gemma-2-2b rag_k3 random_len_k3 -0.83 -2.33 0.67 -2.50 1.00 0 1
+gemma-2-2b rag_k3 three_shot_fixed -3.00 -4.49 -1.50 -4.66 -1.33 0 1
+llama-3.2-3b rag_k3 zero_shot -6.66 -8.82 -4.49 -9.32 -3.99 0 1
+llama-3.2-3b rag_k3 POOLED -0.03 -1.97 1.93 -2.36 2.36 1 1
+llama-3.2-3b rag_k3 random_len_k3 0.33 -2.16 2.66 -2.50 3.16 0 0
+llama-3.2-3b rag_k3 three_shot_fixed 2.33 -0.33 4.83 -0.83 5.32 0 0
+phi-3-mini rag_k3 zero_shot -2.16 -3.66 -0.67 -3.99 -0.50 0 1
+phi-3-mini rag_k3 POOLED -1.23 -2.46 0.00 -2.70 0.23 0 1
+phi-3-mini rag_k3 random_len_k3 -1.16 -2.50 0.17 -2.83 0.50 0 1
+phi-3-mini rag_k3 three_shot_fixed -3.16 -4.66 -1.66 -4.99 -1.33 0 1
+gemma-3-4b rag_k3 zero_shot -2.33 -3.83 -0.83 -4.16 -0.67 0 1
+gemma-3-4b rag_k3 POOLED 0.73 -0.60 2.03 -0.87 2.30 0 0
+gemma-3-4b rag_k3 random_len_k3 0.83 -0.67 2.16 -1.00 2.50 0 0
+gemma-3-4b rag_k3 three_shot_fixed -0.33 -2.00 1.16 -2.33 1.50 1 1
+qwen2.5-7b rag_k3 zero_shot -0.17 -1.66 1.33 -2.00 1.66 1 1
+qwen2.5-7b rag_k3 POOLED 1.56 0.17 2.93 -0.07 3.19 0 0
+qwen2.5-7b rag_k3 random_len_k3 1.83 0.33 3.33 0.00 3.66 0 0
+qwen2.5-7b rag_k3 three_shot_fixed 1.33 -0.33 2.83 -0.50 3.16 0 0
+mistral-7b rag_k3 zero_shot -1.50 -3.00 -0.17 -3.33 0.17 0 1
+mistral-7b rag_k3 POOLED -2.03 -3.26 -0.87 -3.53 -0.67 0 1
+mistral-7b rag_k3 random_len_k3 -1.83 -3.33 -0.50 -3.49 -0.17 0 1
+mistral-7b rag_k3 three_shot_fixed -2.16 -3.83 -0.67 -3.99 -0.33 0 1
+#CHECK nbad 0
+#AGREE3 model n acc_retr acc_zs a_only b_only p
+gemma-2-2b 360 94.72 97.78 1 12 0.00342
+llama-3.2-3b 360 88.06 94.44 5 28 6.62e-05
+phi-3-mini 360 95.83 97.78 1 8 0.0391
+gemma-3-4b 360 94.44 97.22 3 13 0.0213
+qwen2.5-7b 360 97.22 97.22 5 5 1
+mistral-7b 360 96.11 96.94 5 8 0.581
+#MEM model maxpeak argmax
+gemma-2-2b 3.16 rag_k8
+gemma-2-2b-fp16 5.73 rag_k3
+gemma-3-4b 6.97 rag_k8
+gemma-3-4b-bf16 3.85 rag_k3
+llama-3.2-3b 3.28 rag_k8
+llama-3.2-3b-fp16 6.99 rag_k3
+mistral-7b 5.77 rag_k8
+phi-3-mini 5.54 rag_k8
+phi-3-mini-fp16 9.35 rag_k3
+qwen2.5-7b 6.66 rag_k8
